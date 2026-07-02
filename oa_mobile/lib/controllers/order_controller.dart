@@ -1,18 +1,83 @@
 import 'package:get/get.dart';
 import 'package:shopping_mobile_app/data/models/cart_item_model.dart';
 import 'package:shopping_mobile_app/data/models/order_model.dart';
+import 'package:shopping_mobile_app/data/models/product_model.dart';
 import 'dart:math';
-
 import '../core/routes/app_routes.dart';
+import 'cart_controller.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class OrderController extends GetxController {
   final orders = <OrderModel>[].obs;
   final selectedOrder = Rxn<OrderModel>();
 
+  bool get _useSupabase {
+    try {
+      Supabase.instance.client;
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   @override
   void onInit() {
     super.onInit();
-    // Seed one historic mock order
+    loadOrders();
+  }
+
+  void loadOrders() async {
+    final user = _useSupabase ? Supabase.instance.client.auth.currentUser : null;
+    if (user != null) {
+      try {
+        final data = await Supabase.instance.client
+            .from('orders')
+            .select('*, order_items(*, products(*))')
+            .eq('user_id', user.id)
+            .order('created_at', ascending: false);
+
+        final List<OrderModel> parsedOrders = (data as List).map((json) {
+          final itemsList = json['order_items'] as List? ?? [];
+          final items = itemsList.map((item) {
+            final prodJson = item['products'] as Map<String, dynamic>;
+            final product = ProductModel(
+              id: prodJson['id'] as String,
+              categoryId: prodJson['category_id'] as String? ?? '',
+              name: prodJson['name'] as String,
+              description: prodJson['description'] as String? ?? '',
+              price: (prodJson['price'] as num?)?.toDouble() ?? 0.0,
+              imageUrl: prodJson['image_url'] as String? ?? '',
+              stock: prodJson['stock'] as int? ?? 0,
+              rating: (prodJson['rating'] as num?)?.toDouble() ?? 5.0,
+            );
+            return CartItemModel(
+              product: product,
+              quantity: item['quantity'] as int? ?? 1,
+            );
+          }).toList();
+
+          return OrderModel(
+            orderId: json['order_number'] as String,
+            orderDate: DateTime.parse(json['order_date'] as String),
+            items: items,
+            deliveryCharge: (json['delivery_charge'] as num?)?.toDouble() ?? 0.0,
+            totalAmount: (json['total_amount'] as num?)?.toDouble() ?? 0.0,
+            status: _parseStatus(json['status'] as String? ?? 'Pending'),
+            shippingAddress: json['shipping_address'] as String? ?? '',
+            paymentMethod: json['payment_method'] as String? ?? '',
+          );
+        }).toList();
+
+        orders.assignAll(parsedOrders);
+      } catch (e) {
+        _loadMockOrders();
+      }
+    } else {
+      _loadMockOrders();
+    }
+  }
+
+  void _loadMockOrders() {
     orders.add(OrderModel(
       orderId: 'ORD-74921',
       orderDate: DateTime.now().subtract(const Duration(days: 3)),
@@ -31,10 +96,47 @@ class OrderController extends GetxController {
     required double deliveryCharge,
     required String address,
     required String paymentMethod,
-  }) {
-    String mockId = 'ORD-' + (Random().nextInt(90000) + 10000).toString();
+  }) async {
+    final user = _useSupabase ? Supabase.instance.client.auth.currentUser : null;
+    String orderNum = 'ORD-' + (Random().nextInt(90000) + 10000).toString();
+    
+    if (user != null) {
+      try {
+        // Place transaction in Supabase
+        final orderResponse = await Supabase.instance.client.from('orders').insert({
+          'user_id': user.id,
+          'order_number': orderNum,
+          'delivery_charge': deliveryCharge,
+          'total_amount': totalAmount,
+          'shipping_address': address,
+          'payment_method': paymentMethod,
+          'status': 'Pending',
+          'payment_status': 'Pending',
+        }).select().single();
+
+        final orderIdInDb = orderResponse['id'] as String;
+
+        // Insert order items
+        final itemsToInsert = items.map((item) => {
+          'order_id': orderIdInDb,
+          'product_id': item.product.id,
+          'quantity': item.quantity,
+          'price': item.product.price,
+        }).toList();
+
+        await Supabase.instance.client.from('order_items').insert(itemsToInsert);
+
+        // Clear remote cart
+        final cartController = Get.find<CartController>();
+        cartController.clearCart();
+      } catch (e) {
+        Get.snackbar('Checkout Error', e.toString(), snackPosition: SnackPosition.BOTTOM);
+        return;
+      }
+    }
+
     OrderModel newOrder = OrderModel(
-      orderId: mockId,
+      orderId: orderNum,
       orderDate: DateTime.now(),
       items: List.from(items),
       deliveryCharge: deliveryCharge,
@@ -43,12 +145,29 @@ class OrderController extends GetxController {
       shippingAddress: address,
       paymentMethod: paymentMethod,
     );
-    orders.add(newOrder);
+    orders.insert(0, newOrder);
     selectedOrder.value = newOrder;
+
+    // Refresh order list if online
+    if (user != null) {
+      loadOrders();
+    }
+    
     Get.offNamed(AppRoutes.ORDER_SUCCESS);
   }
 
   void setSelectedOrder(OrderModel order) {
     selectedOrder.value = order;
+  }
+
+  OrderStatus _parseStatus(String val) {
+    switch (val) {
+      case 'Pending': return OrderStatus.Pending;
+      case 'Processing': return OrderStatus.Processing;
+      case 'OutForDelivery': return OrderStatus.OutForDelivery;
+      case 'Delivered': return OrderStatus.Delivered;
+      case 'Cancelled': return OrderStatus.Cancelled;
+      default: return OrderStatus.Pending;
+    }
   }
 }
