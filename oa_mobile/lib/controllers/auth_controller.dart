@@ -1,16 +1,38 @@
 import 'package:get/get.dart';
 import 'package:shopping_mobile_app/data/models/user_model.dart';
 import '../core/routes/app_routes.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class AuthController extends GetxController {
   final isLoggedIn = false.obs;
   final user = Rxn<UserModel>();
   final isLoading = false.obs;
 
+  bool get _useSupabase {
+    try {
+      Supabase.instance.client;
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   @override
   void onInit() {
     super.onInit();
-    // Prepopulate a mock user
+    if (_useSupabase) {
+      final session = Supabase.instance.client.auth.currentSession;
+      if (session != null) {
+        _loadUserProfile(session.user.id, session.user.email ?? '');
+      } else {
+        _loadMockUser();
+      }
+    } else {
+      _loadMockUser();
+    }
+  }
+
+  void _loadMockUser() {
     user.value = UserModel(
       uid: 'user_99',
       name: 'John Doe',
@@ -20,34 +42,87 @@ class AuthController extends GetxController {
     );
   }
 
+  Future<void> _loadUserProfile(String userId, String defaultEmail) async {
+    try {
+      final data = await Supabase.instance.client
+          .from('profiles')
+          .select()
+          .eq('id', userId)
+          .single();
+      user.value = UserModel(
+        uid: userId,
+        name: data['name'] ?? 'No Name',
+        email: data['email'] ?? defaultEmail,
+        phone: data['phone'] ?? '',
+        address: data['address'] ?? '',
+      );
+      isLoggedIn.value = true;
+    } catch (e) {
+      _loadMockUser();
+    }
+  }
+
   void login(String email, String password) async {
     isLoading.value = true;
-    await Future.delayed(const Duration(milliseconds: 800));
-    isLoggedIn.value = true;
-    user.value = UserModel(
-      uid: 'user_99',
-      name: 'John Doe',
-      email: email,
-      phone: '+1 (555) 019-2834',
-      address: '128 Elegant Avenue, San Francisco, CA',
-    );
-    isLoading.value = false;
-    Get.offAllNamed(AppRoutes.HOME_NAVIGATION);
+    try {
+      if (_useSupabase) {
+        final response = await Supabase.instance.client.auth.signInWithPassword(
+          email: email,
+          password: password,
+        );
+        if (response.user != null) {
+          await _loadUserProfile(response.user!.id, email);
+        }
+      } else {
+        await Future.delayed(const Duration(milliseconds: 800));
+        isLoggedIn.value = true;
+        user.value = UserModel(
+          uid: 'user_99',
+          name: 'John Doe',
+          email: email,
+          phone: '+1 (555) 019-2834',
+          address: '128 Elegant Avenue, San Francisco, CA',
+        );
+      }
+      Get.offAllNamed(AppRoutes.HOME_NAVIGATION);
+    } catch (e) {
+      Get.snackbar('Auth Error', e.toString(), snackPosition: SnackPosition.BOTTOM);
+    } finally {
+      isLoading.value = false;
+    }
   }
 
   void register(String name, String email, String password) async {
     isLoading.value = true;
-    await Future.delayed(const Duration(milliseconds: 800));
-    isLoggedIn.value = true;
-    user.value = UserModel(
-      uid: 'user_100',
-      name: name,
-      email: email,
-      phone: '+1 (555) 234-5678',
-      address: 'No Address Saved yet',
-    );
-    isLoading.value = false;
-    Get.offAllNamed(AppRoutes.HOME_NAVIGATION);
+    try {
+      if (_useSupabase) {
+        final response = await Supabase.instance.client.auth.signUp(
+          email: email,
+          password: password,
+          data: {
+            'name': name,
+          },
+        );
+        if (response.user != null) {
+          await _loadUserProfile(response.user!.id, email);
+        }
+      } else {
+        await Future.delayed(const Duration(milliseconds: 800));
+        isLoggedIn.value = true;
+        user.value = UserModel(
+          uid: 'user_100',
+          name: name,
+          email: email,
+          phone: '+1 (555) 234-5678',
+          address: 'No Address Saved yet',
+        );
+      }
+      Get.offAllNamed(AppRoutes.HOME_NAVIGATION);
+    } catch (e) {
+      Get.snackbar('Auth Error', e.toString(), snackPosition: SnackPosition.BOTTOM);
+    } finally {
+      isLoading.value = false;
+    }
   }
 
   void loginAsGuest() {
@@ -62,7 +137,12 @@ class AuthController extends GetxController {
     Get.offAllNamed(AppRoutes.HOME_NAVIGATION);
   }
 
-  void logout() {
+  void logout() async {
+    if (_useSupabase) {
+      try {
+        await Supabase.instance.client.auth.signOut();
+      } catch (_) {}
+    }
     isLoggedIn.value = false;
     user.value = null;
     Get.offAllNamed(AppRoutes.LOGIN);

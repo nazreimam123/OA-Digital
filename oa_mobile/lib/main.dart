@@ -4,7 +4,21 @@ import 'core/theme/app_theme.dart';
 import 'core/routes/app_pages.dart';
 import 'bindings/initial_binding.dart';
 
-void main() {
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'core/config/supabase_config.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // Initialize Supabase only if environment defines are provided
+  if (SupabaseConfig.url != 'PLACEHOLDER_SUPABASE_URL' &&
+      SupabaseConfig.anonKey != 'PLACEHOLDER_SUPABASE_ANON_KEY') {
+    await Supabase.initialize(
+      url: SupabaseConfig.url,
+      anonKey: SupabaseConfig.anonKey,
+    );
+  }
+
   runApp(const MyApp());
 }
 

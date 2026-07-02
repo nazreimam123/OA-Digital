@@ -40,3 +40,9 @@ oa_admin/.flutter-plugins-dependencies
 # Environment variables
 .env
 .env.*
+**/lib/core/config/supabase_secrets.dart
+**/lib/core/config/supabase_secrets.dart.example
+
+# Flutter metadata
+.metadata
+**/.metadata

@@ -12,6 +12,9 @@ dependencies:
   # State Management & Routing
   get: ^4.6.6
 
+  # Supabase Backend Integration
+  supabase_flutter: ^2.8.0
+
   # UI & Helpers
   google_fonts: ^6.1.0
   lucide_icons:
