@@ -1,4 +1,4 @@
-import 'package:flutter/material';
+import 'package:flutter/material.dart';
 
 class PriceSummaryCard extends StatelessWidget {
   final double subtotal;
@@ -23,13 +23,15 @@ class PriceSummaryCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 const Text('Subtotal'),
-                Text('$' + subtotal.toStringAsFixed(2)),
+                Text('\$' + subtotal.toStringAsFixed(2)),
               ],
             ),
             const SizedBox(height: 8),
             Row(
-              mainAxisAlignment: Main====='Delivery Charge'),
-                Text('$' + deliveryCharge.toStringAsFixed(2)),
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text('Delivery Charge'),
+                Text('\$' + deliveryCharge.toStringAsFixed(2)),
               ],
             ),
             const Divider(height: 24),
@@ -37,7 +39,7 @@ class PriceSummaryCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 const Text('Total', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                Text('$' + total.toStringAsFixed(2), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Color(0xFF6366F1))),
+                Text('\$' + total.toStringAsFixed(2), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Color(0xFF6366F1))),
               ],
             ),
           ],

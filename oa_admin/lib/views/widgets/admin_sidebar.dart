@@ -15,14 +15,18 @@ class AdminSidebar extends StatelessWidget {
 
     return Container(
       width: 260,
-      color: Colors.white,
-      border: const Border(right: BorderSide(color: AppColors.border, width: 1)),
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        border: Border(right: BorderSide(color: AppColors.border, width: 1)),
+      ),
       child: Column(
         children: [
           // Logo Area
           Container(
             padding: const EdgeInsets.all(24.0),
-            border: const Border(bottom: BorderSide(color: AppColors.border, width: 1)),
+            decoration: const BoxDecoration(
+              border: Border(bottom: BorderSide(color: AppColors.border, width: 1)),
+            ),
             child: Row(
               children: [
                 Container(
@@ -39,7 +43,7 @@ class AdminSidebar extends StatelessWidget {
                   children: [
                     Text(
                       'ShopElegant',
-                      style: TextStyle(fontWeight: FontWeight.extrabold, fontSize: 16, color: AppColors.textPrimary),
+                      style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: AppColors.textPrimary),
                     ),
                     Text(
                       'Admin Console',
@@ -68,7 +72,9 @@ class AdminSidebar extends StatelessWidget {
           // Logout button
           Container(
             padding: const EdgeInsets.all(16),
-            border: const Border(top: BorderSide(color: AppColors.border, width: 1)),
+            decoration: const BoxDecoration(
+              border: Border(top: BorderSide(color: AppColors.border, width: 1)),
+            ),
             child: ListTile(
               leading: const Icon(Icons.logout, color: AppColors.danger),
               title: const Text('Logout', style: TextStyle(color: AppColors.danger, fontWeight: FontWeight.bold)),

@@ -1,6 +1,6 @@
 class Helpers {
   static String formatPrice(double price) {
-    return '$' + price.toStringAsFixed(2);
+    return '\$' + price.toStringAsFixed(2);
   }
 
   static String formatDate(DateTime date) {

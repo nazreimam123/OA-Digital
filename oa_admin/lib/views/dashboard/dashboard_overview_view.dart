@@ -23,7 +23,7 @@ class DashboardOverviewView extends StatelessWidget {
     final orderController = Get.find<OrderController>();
 
     final sidebar = const AdminSidebar(activeRoute: AppRoutes.DASHBOARD);
-    final topbar = const AdminTopBar(title: 'Overview');
+
 
     return Scaffold(
       drawer: ResponsiveLayout.isDesktop(context) ? null : const Drawer(child: AdminSidebar(activeRoute: AppRoutes.DASHBOARD)),

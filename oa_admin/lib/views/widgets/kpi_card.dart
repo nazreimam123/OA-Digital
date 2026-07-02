@@ -49,7 +49,7 @@ class KpiCard extends StatelessWidget {
             const SizedBox(height: 12),
             Text(
               value,
-              style: const TextStyle(fontWeight: FontWeight.extrabold, fontSize: 24, color: AppColors.textPrimary),
+              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 24, color: AppColors.textPrimary),
             ),
             const SizedBox(height: 12),
             Row(

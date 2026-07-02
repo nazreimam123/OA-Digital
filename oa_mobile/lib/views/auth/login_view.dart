@@ -61,7 +61,8 @@ class _LoginViewState extends State<LoginView> {
               ),
               const SizedBox(height: 40),
               Row(
-                mainAxisAlignment: Main => [
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
                   const Text("Don't have an account? "),
                   GestureDetector(
                     onTap: () => Get.toNamed(AppRoutes.REGISTER),

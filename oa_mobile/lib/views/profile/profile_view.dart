@@ -96,7 +96,7 @@ class ProfileView extends StatelessWidget {
               tileColor: Colors.red[50],
               leading: const Icon(Icons.logout, color: Colors.red),
               title: const Text('Log Out', style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold)),
-              onPressed: () => ac.logout(),
+              onTap: () => ac.logout(),
             ),
           ],
         ),

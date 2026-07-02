@@ -2,7 +2,7 @@ import 'package:get/get.dart';
 import 'product_controller.dart';
 import 'order_controller.dart';
 import 'customer_controller.dart';
-import '../models/kpi_model.dart';
+import '../data/models/kpi_model.dart';
 
 class DashboardController extends GetxController {
   final productController = Get.find<ProductController>();
@@ -36,7 +36,7 @@ class DashboardController extends GetxController {
     kpis.assignAll([
       KpiModel(
         title: 'Total Sales',
-        value: '$' + totalSales.toStringAsFixed(2),
+        value: '\$' + totalSales.toStringAsFixed(2),
         percentageChange: 12.5,
         isPositive: true,
         subtitle: 'from last month',

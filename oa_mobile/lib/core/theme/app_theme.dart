@@ -32,7 +32,7 @@ class AppTheme {
         bodyMedium: TextStyle(color: AppColors.textSecondary, fontSize: 14),
         labelLarge: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
       ),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: AppColors.cardBg,
         elevation: 0,
         shape: RoundedRectangleBorder(

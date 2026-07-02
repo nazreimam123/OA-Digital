@@ -25,7 +25,7 @@ class SettingsView extends StatelessWidget {
               appBar: AdminTopBar(title: 'Admin Panel Settings', showDrawerButton: !ResponsiveLayout.isDesktop(context)),
               body: Center(
                 child: Container(
-                  maxWidth: 600,
+                  constraints: const BoxConstraints(maxWidth: 600),
                   padding: const EdgeInsets.all(32),
                   child: ListView(
                     children: [
@@ -64,7 +64,7 @@ class SettingsView extends StatelessWidget {
                         label: 'Confirm New Secure Password',
                         hint: '••••••••',
                         controller: settingsController.confirmPasswordController,
-                        prefixIcon: Icons.lock_clock_outline,
+                        prefixIcon: Icons.lock_outline,
                         isPassword: true,
                       ),
                       

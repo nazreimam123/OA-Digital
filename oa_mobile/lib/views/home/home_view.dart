@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../controllers/home_controller.dart';
 import '../../controllers/auth_controller.dart';
-import '../../controllers/product_controller.dart';
+
 import '../../core/routes/app_routes.dart';
 import '../widgets/category_card.dart';
 import '../widgets/product_card.dart';

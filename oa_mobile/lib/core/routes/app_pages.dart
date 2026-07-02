@@ -16,7 +16,7 @@ import '../../views/profile/edit_profile_view.dart';
 
 // Splash View implemented inline or separately
 import 'package:flutter/material.dart';
-import '../../controllers/auth_controller.dart';
+
 
 class SplashView extends StatefulWidget {
   const SplashView({super.key});

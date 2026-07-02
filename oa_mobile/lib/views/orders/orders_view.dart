@@ -48,7 +48,7 @@ class OrdersView extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Total Amount: $' + order.totalAmount.toStringAsFixed(2), style: const TextStyle(fontWeight: FontWeight.bold)),
+                        Text('Total Amount: \$' + order.totalAmount.toStringAsFixed(2), style: const TextStyle(fontWeight: FontWeight.bold)),
                         TextButton(
                           child: const Text('View Details'),
                           onPressed: () {

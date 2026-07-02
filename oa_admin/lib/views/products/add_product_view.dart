@@ -5,7 +5,7 @@ import '../../controllers/product_controller.dart';
 import '../../data/models/product_model.dart';
 import '../widgets/custom_text_field.dart';
 import '../widgets/custom_button.dart';
-import '../../core/constants/app_colors.dart';
+
 
 class AddProductView extends StatefulWidget {
   const AddProductView({super.key});
@@ -32,7 +32,7 @@ class _AddProductViewState extends State<AddProductView> {
       appBar: AppBar(title: const Text('Add New Product')),
       body: Center(
         child: Container(
-          maxWidth: 600,
+          constraints: const BoxConstraints(maxWidth: 600),
           padding: const EdgeInsets.all(32),
           child: ListView(
             children: [
@@ -84,7 +84,7 @@ class _AddProductViewState extends State<AddProductView> {
               
               Row(
                 children: [
-                  Expanded(child: CustomTextField(label: 'Price ($)', hint: '29.99', controller: priceCtrl)),
+                  Expanded(child: CustomTextField(label: 'Price (\$)', hint: '29.99', controller: priceCtrl)),
                   const SizedBox(width: 16),
                   Expanded(child: CustomTextField(label: 'Stock Quantity', hint: '100', controller: stockCtrl)),
                 ],

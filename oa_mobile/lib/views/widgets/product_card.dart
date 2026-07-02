@@ -78,7 +78,7 @@ class ProductCard extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        '$' + product.price.toStringAsFixed(2),
+                        '\$' + product.price.toStringAsFixed(2),
                         style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Color(0xFF6366F1)),
                       ),
                       CircleAvatar(

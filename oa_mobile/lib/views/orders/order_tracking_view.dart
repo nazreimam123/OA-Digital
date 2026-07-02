@@ -68,7 +68,6 @@ class OrderTrackingView extends StatelessWidget {
               ),
               child: Stepper(
                 physics: const NeverScrollableScrollPhysics(),
-                shrinkWrap: true,
                 currentStep: currentStep,
                 controlsBuilder: (context, details) => Container(), // Hide step buttons
                 steps: [

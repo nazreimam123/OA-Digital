@@ -29,7 +29,7 @@ class _RegisterViewState extends State<RegisterView> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Let's Get Started!', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+              const Text("Let's Get Started!", style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
               const Text('Create an account to track orders and save details', style: TextStyle(color: Colors.grey)),
               const SizedBox(height: 32),
               CustomTextField(
@@ -58,7 +58,7 @@ class _RegisterViewState extends State<RegisterView> {
                 label: 'Confirm Password',
                 hint: '••••••••',
                 controller: confirmPasswordController,
-                prefixIcon: Icons.lock_clock_outline,
+                prefixIcon: Icons.lock_outline,
                 isPassword: true,
               ),
               const SizedBox(height: 32),

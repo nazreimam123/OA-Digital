@@ -45,7 +45,7 @@ class _OrderDetailViewState extends State<OrderDetailView> {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Order: ${o.orderNumber}', style: const TextStyle(fontWeight: FontWeight.extrabold, fontSize: 18)),
+                          Text('Order: ${o.orderNumber}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
                           const SizedBox(height: 4),
                           Text('Placed on ${Helpers.formatDate(o.createdAt)}', style: const TextStyle(color: AppColors.textLight)),
                         ],
@@ -154,7 +154,7 @@ class _OrderDetailViewState extends State<OrderDetailView> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 const Text('Total Invoice Amount', style: TextStyle(fontWeight: FontWeight.bold)),
-                                Text(Helpers.formatPrice(o.totalAmount), style: const TextStyle(fontWeight: FontWeight.extrabold, color: AppColors.primary, fontSize: 16)),
+                                Text(Helpers.formatPrice(o.totalAmount), style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.primary, fontSize: 16)),
                               ],
                             )
                           ],

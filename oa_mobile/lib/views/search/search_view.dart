@@ -1,4 +1,4 @@
-import 'package:flutter/material';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../controllers/product_controller.dart';
 import '../widgets/product_card.dart';
@@ -54,7 +54,7 @@ class _SearchViewState extends State<SearchView> {
               if (pc.searchedProducts.isEmpty) {
                 return const EmptyStateWidget(
                   title: 'No Products Found',
-                  description: 'We couldn't find any product matching your query. Try something else.',
+                  description: "We couldn't find any product matching your query. Try something else.",
                   icon: Icons.sentiment_dissatisfied,
                 );
               }

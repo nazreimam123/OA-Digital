@@ -55,7 +55,7 @@ class _LoginViewState extends State<LoginView> {
                     children: [
                       Text(
                         'ShopElegant',
-                        style: TextStyle(fontWeight: FontWeight.extrabold, fontSize: 18, color: AppColors.textPrimary),
+                        style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18, color: AppColors.textPrimary),
                       ),
                       Text(
                         'Control Console',
@@ -66,7 +66,7 @@ class _LoginViewState extends State<LoginView> {
                 ],
               ),
               const SizedBox(height: 32),
-              const Text('Admin Sign In', style: TextStyle(fontSize: 22, fontWeight: FontWeight.extrabold, color: AppColors.textPrimary)),
+              const Text('Admin Sign In', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.textPrimary)),
               const SizedBox(height: 6),
               const Text('Enter credentials to manage transactions and stock.', style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
               const SizedBox(height: 30),

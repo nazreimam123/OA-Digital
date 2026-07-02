@@ -46,7 +46,7 @@ class _EditProductViewState extends State<EditProductView> {
       appBar: AppBar(title: Text('Edit Product: ${originalProduct.name}')),
       body: Center(
         child: Container(
-          maxWidth: 600,
+          constraints: const BoxConstraints(maxWidth: 600),
           padding: const EdgeInsets.all(32),
           child: ListView(
             children: [
@@ -98,7 +98,7 @@ class _EditProductViewState extends State<EditProductView> {
               
               Row(
                 children: [
-                  Expanded(child: CustomTextField(label: 'Price ($)', hint: '29.99', controller: priceCtrl)),
+                  Expanded(child: CustomTextField(label: 'Price (\$)', hint: '29.99', controller: priceCtrl)),
                   const SizedBox(width: 16),
                   Expanded(child: CustomTextField(label: 'Stock Quantity', hint: '100', controller: stockCtrl)),
                 ],

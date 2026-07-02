@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import '../models/order_model.dart';
+import '../data/models/order_model.dart';
 import '../data/dummy_data/dummy_data.dart';
 
 class OrderController extends GetxController {

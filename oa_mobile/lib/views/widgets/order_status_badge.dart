@@ -1,4 +1,4 @@
-import 'package:flutter/material';
+import 'package:flutter/material.dart';
 import '../../data/models/order_model.dart';
 
 class OrderStatusBadge extends StatelessWidget {

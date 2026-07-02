@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import '../models/admin_user_model.dart';
+import '../data/models/admin_user_model.dart';
 import '../core/routes/app_routes.dart';
 
 class AuthController extends GetxController {

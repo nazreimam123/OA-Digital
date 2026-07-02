@@ -67,8 +67,8 @@ class _CheckoutViewState extends State<CheckoutView> {
                   contentPadding: EdgeInsets.zero,
                   leading: CircleAvatar(backgroundImage: NetworkImage(item.product.imageUrl)),
                   title: Text(item.product.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-                  subtitle: Text(item.quantity.toString() + ' x $' + item.product.price.toStringAsFixed(2)),
-                  trailing: Text('$' + item.subtotal.toStringAsFixed(2), style: const TextStyle(fontWeight: FontWeight.bold)),
+                  subtitle: Text(item.quantity.toString() + ' x \$' + item.product.price.toStringAsFixed(2)),
+                  trailing: Text('\$' + item.subtotal.toStringAsFixed(2), style: const TextStyle(fontWeight: FontWeight.bold)),
                 );
               },
             ),
@@ -112,7 +112,7 @@ class _CheckoutViewState extends State<CheckoutView> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         const Text('Items Total'),
-                        Text('$' + cc.subtotal.toStringAsFixed(2)),
+                        Text('\$' + cc.subtotal.toStringAsFixed(2)),
                       ],
                     ),
                     const SizedBox(height: 8),
@@ -120,7 +120,7 @@ class _CheckoutViewState extends State<CheckoutView> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         const Text('Delivery Charge'),
-                        Text('$' + cc.deliveryCharge.toStringAsFixed(2)),
+                        Text('\$' + cc.deliveryCharge.toStringAsFixed(2)),
                       ],
                     ),
                     const Divider(height: 24),
@@ -128,7 +128,7 @@ class _CheckoutViewState extends State<CheckoutView> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         const Text('Total Amount', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                        Text('$' + cc.total.toStringAsFixed(2), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Color(0xFF6366F1))),
+                        Text('\$' + cc.total.toStringAsFixed(2), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Color(0xFF6366F1))),
                       ],
                     ),
                   ],

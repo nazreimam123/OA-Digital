@@ -21,7 +21,7 @@ class ProductDetailView extends StatelessWidget {
         padding: const EdgeInsets.all(32),
         child: Center(
           child: Container(
-            maxWidth: 800,
+            constraints: const BoxConstraints(maxWidth: 800),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -45,7 +45,7 @@ class ProductDetailView extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: 16),
-                      Text(p.name, style: const TextStyle(fontWeight: FontWeight.extrabold, fontSize: 24, color: AppColors.textPrimary)),
+                      Text(p.name, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 24, color: AppColors.textPrimary)),
                       const SizedBox(height: 10),
                       Text(Helpers.formatPrice(p.price), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 22, color: AppColors.primary)),
                       

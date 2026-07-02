@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
-import '../models/product_model.dart';
+import '../data/models/product_model.dart';
 import '../data/dummy_data/dummy_data.dart';
-import '../core/routes/app_routes.dart';
+
 
 class ProductController extends GetxController {
   final products = <ProductModel>[].obs;

@@ -19,7 +19,7 @@ class CartView extends StatelessWidget {
         if (cc.cartItems.isEmpty) {
           return const EmptyStateWidget(
             title: 'Your Cart is Empty',
-            description: 'Looks like you haven't added any items yet. Start shopping!',
+            description: "Looks like you haven't added any items yet. Start shopping!",
             icon: Icons.shopping_cart_outlined,
           );
         }
@@ -54,7 +54,7 @@ class CartView extends StatelessWidget {
                               children: [
                                 Text(item.product.name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14), maxLines: 1, overflow: TextOverflow.ellipsis),
                                 const SizedBox(height: 4),
-                                Text('$' + item.product.price.toStringAsFixed(2), style: const TextStyle(color: Color(0xFF6366F1), fontWeight: FontWeight.bold)),
+                                Text('\$' + item.product.price.toStringAsFixed(2), style: const TextStyle(color: Color(0xFF6366F1), fontWeight: FontWeight.bold)),
                               ],
                             ),
                           ),

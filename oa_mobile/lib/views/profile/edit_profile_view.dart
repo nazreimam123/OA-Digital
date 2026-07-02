@@ -65,7 +65,7 @@ class _EditProfileViewState extends State<EditProfileView> {
               label: 'Shipping Address',
               hint: '128 Elegant Avenue, San Francisco, CA',
               controller: addressController,
-              prefixIcon: Icons.location_on_outline,
+              prefixIcon: Icons.location_on_outlined,
             ),
             const SizedBox(height: 32),
             CustomButton(
