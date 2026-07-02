@@ -46,3 +46,8 @@ oa_admin/.flutter-plugins-dependencies
 # Flutter metadata
 .metadata
 **/.metadata
+
+# Supabase temp configs
+supabase/.temp/
+**/.temp/
+**/.metadata
