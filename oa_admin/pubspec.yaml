@@ -1,0 +1,25 @@
+name: shopping_admin_dashboard
+description: A complete Flutter Web management dashboard UI for ShopElegant built with GetX.
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State Management & Routing
+  get: ^4.6.6
+
+  # UI & Helpers
+  google_fonts: ^6.1.0
+  lucide_icons: ^0.320.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true

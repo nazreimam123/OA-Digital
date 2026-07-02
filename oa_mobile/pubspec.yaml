@@ -1,0 +1,26 @@
+name: shopping_mobile_app
+description: A small-scale premium shopping application built with GetX.
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State Management & Routing
+  get: ^4.6.6
+
+  # UI & Styling helper packages (free)
+  google_fonts: ^6.1.0
+  lucide_icons:
+  cached_network_image: ^3.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true

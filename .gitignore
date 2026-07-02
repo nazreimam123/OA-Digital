@@ -1,0 +1,42 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+migrate.sh
+
+# IntelliJ-based IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# VS Code
+.vscode/
+
+# Flutter/Dart build and tool files
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+/build/
+oa_mobile/build/
+oa_admin/build/
+oa_mobile/.dart_tool/
+oa_admin/.dart_tool/
+oa_mobile/.flutter-plugins
+oa_mobile/.flutter-plugins-dependencies
+oa_admin/.flutter-plugins
+oa_admin/.flutter-plugins-dependencies
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Environment variables
+.env
+.env.*
