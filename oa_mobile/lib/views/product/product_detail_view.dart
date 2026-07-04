@@ -24,12 +24,14 @@ class ProductDetailView extends StatelessWidget {
         title: Text(product.name),
         actions: [
           Obx(() => IconButton(
-            icon: Icon(
-              pc.favoriteProductIds.contains(product.id) ? Icons.favorite : Icons.favorite_border,
-              color: Colors.red,
-            ),
-            onPressed: () => pc.toggleFavorite(product.id),
-          ))
+                icon: Icon(
+                  pc.favoriteProductIds.contains(product.id)
+                      ? Icons.favorite
+                      : Icons.favorite_border,
+                  color: Colors.red,
+                ),
+                onPressed: () => pc.toggleFavorite(product.id),
+              ))
         ],
       ),
       body: SingleChildScrollView(
@@ -48,17 +50,22 @@ class ProductDetailView extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            
+
             // Name and Rating
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Expanded(child: Text(product.name, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold))),
+                Expanded(
+                    child: Text(product.name,
+                        style: const TextStyle(
+                            fontSize: 22, fontWeight: FontWeight.bold))),
                 Row(
                   children: [
                     const Icon(Icons.star, color: Colors.amber),
                     const SizedBox(width: 4),
-                    Text(product.rating.toString(), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                    Text(product.rating.toString(),
+                        style: const TextStyle(
+                            fontSize: 16, fontWeight: FontWeight.bold)),
                   ],
                 ),
               ],
@@ -71,17 +78,26 @@ class ProductDetailView extends StatelessWidget {
               children: [
                 Text(
                   '\$' + product.price.toStringAsFixed(2),
-                  style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Color(0xFF6366F1)),
+                  style: const TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF6366F1)),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
-                    color: product.stock > 0 ? Colors.green[50] : Colors.red[50],
+                    color:
+                        product.stock > 0 ? Colors.green[50] : Colors.red[50],
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    product.stock > 0 ? 'In Stock (' + product.stock.toString() + ')' : 'Out of Stock',
-                    style: TextStyle(color: product.stock > 0 ? Colors.green : Colors.red, fontWeight: FontWeight.bold),
+                    product.stock > 0
+                        ? 'In Stock (' + product.stock.toString() + ')'
+                        : 'Out of Stock',
+                    style: TextStyle(
+                        color: product.stock > 0 ? Colors.green : Colors.red,
+                        fontWeight: FontWeight.bold),
                   ),
                 ),
               ],
@@ -89,16 +105,20 @@ class ProductDetailView extends StatelessWidget {
             const Divider(height: 32),
 
             // Description
-            const Text('Description', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            const Text('Description',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
-            Text(product.description, style: TextStyle(color: Colors.grey[600], height: 1.5)),
-            
+            Text(product.description,
+                style: TextStyle(color: Colors.grey[600], height: 1.5)),
+
             const SizedBox(height: 24),
 
             // Quantity selector
             Row(
               children: [
-                const Text('Quantity', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                const Text('Quantity',
+                    style:
+                        TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                 const Spacer(),
                 Container(
                   decoration: BoxDecoration(
@@ -116,9 +136,10 @@ class ProductDetailView extends StatelessWidget {
                         },
                       ),
                       Obx(() => Text(
-                        pc.selectedProductQuantity.value.toString(),
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                      )),
+                            pc.selectedProductQuantity.value.toString(),
+                            style: const TextStyle(
+                                fontSize: 16, fontWeight: FontWeight.bold),
+                          )),
                       IconButton(
                         icon: const Icon(Icons.add),
                         onPressed: () => pc.selectedProductQuantity.value++,
@@ -136,13 +157,17 @@ class ProductDetailView extends StatelessWidget {
                 Expanded(
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12)),
                       minimumSize: const Size(0, 50),
                     ),
                     onPressed: () {
-                      cc.addToCart(product, quantity: pc.selectedProductQuantity.value);
+                      cc.addToCart(product,
+                          quantity: pc.selectedProductQuantity.value);
                     },
-                    child: const Text('Add To Cart', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                    child: const Text('Add To Cart',
+                        style: TextStyle(
+                            fontSize: 16, fontWeight: FontWeight.bold)),
                   ),
                 ),
                 const SizedBox(width: 16),
@@ -150,7 +175,8 @@ class ProductDetailView extends StatelessWidget {
                   child: CustomButton(
                     text: 'Buy Now',
                     onPressed: () {
-                      cc.addToCart(product, quantity: pc.selectedProductQuantity.value);
+                      cc.addToCart(product,
+                          quantity: pc.selectedProductQuantity.value);
                       Get.toNamed(AppRoutes.CHECKOUT);
                     },
                   ),
@@ -159,12 +185,13 @@ class ProductDetailView extends StatelessWidget {
             ),
 
             const SizedBox(height: 32),
-            
+
             // Similar Products
-            const Text('Similar Products', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            const Text('Similar Products',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             const SizedBox(height: 12),
             SizedBox(
-              height: 200,
+              height: 230,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 itemCount: pc.getSimilarProducts(product).length,
@@ -172,7 +199,8 @@ class ProductDetailView extends StatelessWidget {
                 itemBuilder: (context, index) {
                   return SizedBox(
                     width: 150,
-                    child: ProductCard(product: pc.getSimilarProducts(product)[index]),
+                    child: ProductCard(
+                        product: pc.getSimilarProducts(product)[index]),
                   );
                 },
               ),

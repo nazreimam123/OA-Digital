@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:shopping_mobile_app/common/widget/snack_bar.dart';
 import 'package:shopping_mobile_app/data/models/cart_item_model.dart';
 import 'package:shopping_mobile_app/data/models/product_model.dart';
 import '../core/constants/app_constants.dart';
@@ -17,7 +18,8 @@ class CartController extends GetxController {
   }
 
   double get subtotal => cartItems.fold(0, (sum, item) => sum + item.subtotal);
-  double get deliveryCharge => cartItems.isEmpty ? 0.0 : AppConstants.deliveryCharge;
+  double get deliveryCharge =>
+      cartItems.isEmpty ? 0.0 : AppConstants.deliveryCharge;
   double get total => subtotal + deliveryCharge;
   int get itemCount => cartItems.fold(0, (sum, item) => sum + item.quantity);
 
@@ -28,14 +30,15 @@ class CartController extends GetxController {
   }
 
   void loadCart() async {
-    final user = _useSupabase ? Supabase.instance.client.auth.currentUser : null;
+    final user =
+        _useSupabase ? Supabase.instance.client.auth.currentUser : null;
     if (user != null) {
       try {
         final data = await Supabase.instance.client
             .from('cart_items')
             .select('quantity, products(*)')
             .eq('user_id', user.id);
-        
+
         final List<CartItemModel> items = (data as List).map((json) {
           final prodJson = json['products'] as Map<String, dynamic>;
           final product = ProductModel(
@@ -59,8 +62,9 @@ class CartController extends GetxController {
   }
 
   void addToCart(ProductModel product, {int quantity = 1}) async {
-    final user = _useSupabase ? Supabase.instance.client.auth.currentUser : null;
-    
+    final user =
+        _useSupabase ? Supabase.instance.client.auth.currentUser : null;
+
     int index = cartItems.indexWhere((item) => item.product.id == product.id);
     if (index != -1) {
       cartItems[index].quantity += quantity;
@@ -86,18 +90,18 @@ class CartController extends GetxController {
         } catch (_) {}
       }
     }
-    Get.snackbar(
-      'Added to Cart',
-      product.name + ' added successfully!',
-      snackPosition: SnackPosition.BOTTOM,
+    CustomSnackbar.success(
+      title: 'Added to Cart',
+      message: product.name + ' added successfully!',
     );
   }
 
   void removeFromCart(String productId) async {
-    final user = _useSupabase ? Supabase.instance.client.auth.currentUser : null;
+    final user =
+        _useSupabase ? Supabase.instance.client.auth.currentUser : null;
     cartItems.removeWhere((item) => item.product.id == productId);
     cartItems.refresh();
-    
+
     if (user != null) {
       try {
         await Supabase.instance.client
@@ -110,7 +114,8 @@ class CartController extends GetxController {
   }
 
   void updateQuantity(String productId, int delta) async {
-    final user = _useSupabase ? Supabase.instance.client.auth.currentUser : null;
+    final user =
+        _useSupabase ? Supabase.instance.client.auth.currentUser : null;
     int index = cartItems.indexWhere((item) => item.product.id == productId);
     if (index != -1) {
       int newQty = cartItems[index].quantity + delta;
@@ -133,9 +138,10 @@ class CartController extends GetxController {
   }
 
   void clearCart() async {
-    final user = _useSupabase ? Supabase.instance.client.auth.currentUser : null;
+    final user =
+        _useSupabase ? Supabase.instance.client.auth.currentUser : null;
     cartItems.clear();
-    
+
     if (user != null) {
       try {
         await Supabase.instance.client

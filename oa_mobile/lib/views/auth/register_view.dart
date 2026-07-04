@@ -29,19 +29,21 @@ class _RegisterViewState extends State<RegisterView> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text("Let's Get Started!", style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-              const Text('Create an account to track orders and save details', style: TextStyle(color: Colors.grey)),
+              const Text("Let's Get Started!",
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+              const Text('Create an account to track orders and save details',
+                  style: TextStyle(color: Colors.grey)),
               const SizedBox(height: 32),
               CustomTextField(
                 label: 'Full Name',
-                hint: 'John Doe',
+                hint: 'Enter your Name',
                 controller: nameController,
                 prefixIcon: Icons.person_outline,
               ),
               const SizedBox(height: 16),
               CustomTextField(
                 label: 'Email Address',
-                hint: 'john.doe@example.com',
+                hint: 'Enter your email',
                 controller: emailController,
                 prefixIcon: Icons.email_outlined,
               ),
@@ -63,16 +65,18 @@ class _RegisterViewState extends State<RegisterView> {
               ),
               const SizedBox(height: 32),
               Obx(() => CustomButton(
-                text: 'Create Account',
-                isLoading: ac.isLoading.value,
-                onPressed: () {
-                  if (passwordController.text == confirmPasswordController.text) {
-                    ac.register(nameController.text, emailController.text, passwordController.text);
-                  } else {
-                    Get.snackbar('Error', 'Passwords do not match');
-                  }
-                },
-              )),
+                    text: 'Create Account',
+                    isLoading: ac.isLoading.value,
+                    onPressed: () {
+                      if (passwordController.text ==
+                          confirmPasswordController.text) {
+                        ac.register(nameController.text, emailController.text,
+                            passwordController.text);
+                      } else {
+                        Get.snackbar('Error', 'Passwords do not match');
+                      }
+                    },
+                  )),
             ],
           ),
         ),

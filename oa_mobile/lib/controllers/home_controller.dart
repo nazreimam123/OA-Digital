@@ -29,7 +29,8 @@ class HomeController extends GetxController {
     if (_useSupabase) {
       try {
         // Load categories
-        final catData = await Supabase.instance.client.from('categories').select();
+        final catData =
+            await Supabase.instance.client.from('categories').select();
         final List<CategoryModel> catList = (catData as List).map((json) {
           return CategoryModel(
             id: json['id'] as String,
@@ -44,7 +45,7 @@ class HomeController extends GetxController {
             .from('products')
             .select()
             .neq('status', 'Draft');
-            
+
         final List<ProductModel> prodList = (prodData as List).map((json) {
           return ProductModel(
             id: json['id'] as String,
@@ -58,8 +59,10 @@ class HomeController extends GetxController {
           );
         }).toList();
 
-        popularProducts.assignAll(prodList.where((p) => p.rating >= 4.7).toList());
-        recommendedProducts.assignAll(prodList.where((p) => p.price < 50.0).toList());
+        // popularProducts.assignAll(prodList.where((p) => p.rating >= 4.7).toList());
+        popularProducts.assignAll(prodList);
+        recommendedProducts
+            .assignAll(prodList.where((p) => p.price < 50.0).toList());
       } catch (e) {
         _loadMockHomeData();
       }
@@ -70,7 +73,9 @@ class HomeController extends GetxController {
 
   void _loadMockHomeData() {
     categories.assignAll(dummyCategories);
-    popularProducts.assignAll(dummyProducts.where((p) => p.rating >= 4.7).toList());
-    recommendedProducts.assignAll(dummyProducts.where((p) => p.price < 50.0).toList());
+    popularProducts
+        .assignAll(dummyProducts.where((p) => p.rating >= 4.7).toList());
+    recommendedProducts
+        .assignAll(dummyProducts.where((p) => p.price < 50.0).toList());
   }
 }

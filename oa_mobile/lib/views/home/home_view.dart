@@ -31,23 +31,29 @@ class HomeView extends StatelessWidget {
           children: [
             // Header Greeting
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
               child: Obx(() => Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Hello, ' + (ac.user.value?.name ?? "Guest") + ' 👋', style: const TextStyle(fontSize: 16, color: Colors.grey)),
-                  const Text('Discover Premium Goods', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
-                ],
-              )),
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Hello, ' + (ac.user.value?.name ?? "Guest") + ' 👋',
+                          style: const TextStyle(
+                              fontSize: 16, color: Colors.grey)),
+                      const Text('Discover Premium Goods',
+                          style: TextStyle(
+                              fontSize: 22, fontWeight: FontWeight.bold)),
+                    ],
+                  )),
             ),
-            
+
             // Search Input trigger
             Padding(
               padding: const EdgeInsets.all(16.0),
               child: InkWell(
                 onTap: () => Get.toNamed(AppRoutes.SEARCH),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   decoration: BoxDecoration(
                     color: Colors.grey[100],
                     borderRadius: BorderRadius.circular(12),
@@ -57,7 +63,8 @@ class HomeView extends StatelessWidget {
                     children: [
                       Icon(Icons.search, color: Colors.grey),
                       SizedBox(width: 8),
-                      Text('Search products...', style: TextStyle(color: Colors.grey)),
+                      Text('Search products...',
+                          style: TextStyle(color: Colors.grey)),
                     ],
                   ),
                 ),
@@ -79,11 +86,17 @@ class HomeView extends StatelessWidget {
                 child: const Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Summer Sale!', style: TextStyle(color: Colors.white, fontSize: 14)),
+                    Text('Summer Sale!',
+                        style: TextStyle(color: Colors.white, fontSize: 14)),
                     SizedBox(height: 4),
-                    Text('Get Up To 50% Off', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)),
+                    Text('Get Up To 50% Off',
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold)),
                     SizedBox(height: 8),
-                    Text('On all electronics and beauty products today.', style: TextStyle(color: Colors.white70, fontSize: 12)),
+                    Text('On all electronics and beauty products today.',
+                        style: TextStyle(color: Colors.white70, fontSize: 12)),
                   ],
                 ),
               ),
@@ -94,20 +107,21 @@ class HomeView extends StatelessWidget {
             // Categories horizontal list
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.0),
-              child: Text('Browse Categories', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+              child: Text('Browse Categories',
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
             ),
             const SizedBox(height: 12),
             SizedBox(
               height: 100,
               child: Obx(() => ListView.separated(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                scrollDirection: Axis.horizontal,
-                itemCount: hc.categories.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 16),
-                itemBuilder: (context, index) {
-                  return CategoryCard(category: hc.categories[index]);
-                },
-              )),
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    scrollDirection: Axis.horizontal,
+                    itemCount: hc.categories.length,
+                    separatorBuilder: (_, __) => const SizedBox(width: 16),
+                    itemBuilder: (context, index) {
+                      return CategoryCard(category: hc.categories[index]);
+                    },
+                  )),
             ),
 
             const SizedBox(height: 24),
@@ -115,24 +129,25 @@ class HomeView extends StatelessWidget {
             // Popular products section
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.0),
-              child: Text('Popular Products', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+              child: Text('Popular Products',
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
             ),
             const SizedBox(height: 12),
             Obx(() => GridView.builder(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: hc.popularProducts.length.clamp(0, 4),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                childAspectRatio: 0.75,
-                crossAxisSpacing: 12,
-                mainAxisSpacing: 12,
-              ),
-              itemBuilder: (context, index) {
-                return ProductCard(product: hc.popularProducts[index]);
-              },
-            )),
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: hc.popularProducts.length,
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    childAspectRatio: 0.75,
+                    crossAxisSpacing: 12,
+                    mainAxisSpacing: 12,
+                  ),
+                  itemBuilder: (context, index) {
+                    return ProductCard(product: hc.popularProducts[index]);
+                  },
+                )),
 
             const SizedBox(height: 24),
           ],

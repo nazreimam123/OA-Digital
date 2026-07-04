@@ -86,7 +86,8 @@ class AuthController extends GetxController {
       }
       Get.offAllNamed(AppRoutes.HOME_NAVIGATION);
     } catch (e) {
-      Get.snackbar('Auth Error', e.toString(), snackPosition: SnackPosition.BOTTOM);
+      Get.snackbar('Auth Error', e.toString(),
+          snackPosition: SnackPosition.BOTTOM);
     } finally {
       isLoading.value = false;
     }
@@ -119,7 +120,8 @@ class AuthController extends GetxController {
       }
       Get.offAllNamed(AppRoutes.HOME_NAVIGATION);
     } catch (e) {
-      Get.snackbar('Auth Error', e.toString(), snackPosition: SnackPosition.BOTTOM);
+      Get.snackbar('Auth Error', e.toString(),
+          snackPosition: SnackPosition.BOTTOM);
     } finally {
       isLoading.value = false;
     }
