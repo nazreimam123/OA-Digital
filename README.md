@@ -1,44 +1,178 @@
-# OA Digital E-Commerce Platform
+# 🛒 OA Digital E-Commerce Platform
 
-OA Digital is a full-stack e-commerce solution consisting of a Flutter Mobile Client application for customers and a Flutter Web Admin Dashboard for store operators, both backed by a shared, real-time Supabase cloud database.
+A modern **full-stack e-commerce platform** built with **Flutter** and **Supabase**, featuring a customer mobile application and a responsive web-based admin dashboard that share a single real-time backend.
+
+## ✨ Features
+
+### 📱 Customer Mobile App
+
+* User authentication with Supabase
+* Browse products by category
+* Product search and filtering
+* Shopping cart
+* Order history and order tracking
+* Real-time data synchronization
+
+### 💻 Admin Web Dashboard
+
+* Administrator login
+* Dashboard with sales and order overview
+* Product management (Create, Read, Update, Delete)
+* Category management
+* Order management
+* Update order delivery status
 
 ---
 
-## 1. Directory Structure
+# 📂 Project Structure
 
-*   [oa_mobile/](file:///D:/Project/OA%20Digital/oa_mobile/): The customer-facing Flutter mobile client.
-*   [oa_admin/](file:///D:/Project/OA%20Digital/oa_admin/): The store manager Flutter Web dashboard.
-*   [supabase/](file:///D:/Project/OA%20Digital/supabase/): Database migrations and schemas config.
-
----
-
-## 2. Shared Supabase Backend
-
-Both applications connect to a single Supabase backend containing:
-*   **Database Tables:** User profiles, catalog categories/products, cart, wishlist, orders, and order items.
-*   **Triggers:** Real-time user profile creation on auth signUp, and automatic inventory stock deduction on purchase checkout.
-*   **Row Level Security (RLS):** Isolated user carts, order histories, and wishlists to their respective owners (`auth.uid() = user_id`) while granting full CRUD rights to admins.
+```text
+OA-Digital/
+│
+├── oa_mobile/        # Flutter customer mobile application
+├── oa_admin/         # Flutter web admin dashboard
+└── supabase/        
+```
 
 ---
 
-## 3. Getting Started
+# 🏗️ Architecture
 
-### Prerequisites
-*   Flutter SDK (3.x or higher)
-*   Dart SDK (3.x or higher)
-*   Supabase CLI (for database migrations)
+```text
+Flutter Mobile App
+        │
+        │
+        ├───────────────┐
+        │               │
+        ▼               ▼
+      Supabase Backend 
+        │
+        ├── Authentication
+        ├── PostgreSQL Database
+        ├── Row Level Security (RLS)
+        ├── Real-time Database
+        ├── Storage
+        └── Database Triggers
+        ▲
+        │
+Flutter Web Admin Dashboard
+```
 
-### Local Run Commands
+Both applications share the same Supabase backend, ensuring real-time synchronization across mobile and web platforms.
 
-*   **Mobile App:**
-    ```bash
-    cd oa_mobile
-    flutter pub get
-    flutter run
-    ```
-*   **Web Admin:**
-    ```bash
-    cd oa_admin
-    flutter pub get
-    flutter run -d chrome
-    ```
+---
+
+# 🗄️ Supabase Backend
+
+The backend includes:
+
+* User Authentication
+* User Profiles
+* Product Categories
+* Products
+* Shopping Cart
+* Orders
+* Order Items
+
+### Database Triggers
+
+* Automatically creates a user profile after registration.
+* Automatically updates product inventory after successful checkout.
+
+### Row Level Security (RLS)
+
+Implemented for secure data access:
+
+* Users can access only their own:
+
+  * Cart
+  * Orders
+  * Profile
+
+* Administrators have full CRUD access to manage:
+
+  * Products
+  * Categories
+  * Orders
+  * Customers
+
+---
+
+# 🚀 Technologies Used
+
+* Flutter
+* Dart
+* Supabase
+* Flutter Web
+* Responsive UI
+* Getx State Management
+
+---
+
+# ⚙️ Prerequisites
+
+Before running the project, ensure you have installed:
+
+* Flutter SDK (3.x or later)
+* Dart SDK (3.x or later)
+* Chrome (for Flutter Web)
+
+---
+
+# ▶️ Getting Started
+
+## Clone the Repository
+
+```bash
+git clone https://github.com/your-username/OA-Digital.git
+cd OA-Digital
+```
+
+---
+
+## Run the Mobile Application
+
+```bash
+cd oa_mobile
+flutter pub get
+flutter run
+```
+
+---
+
+## Run the Admin Dashboard
+
+```bash
+cd oa_admin
+flutter pub get
+flutter run -d chrome
+```
+
+---
+
+# 📸 Demo
+
+## Mobile Application
+
+* User Registration & Login
+* Product Browsing
+* Search & Filter
+* Shopping Cart
+* Checkout
+* Order Tracking
+
+## Admin Dashboard
+
+* Dashboard Analytics
+* Product Management
+* Category Management
+* Order Management
+* Delivery Status Updates
+
+---
+
+# 👨‍💻 Developed By
+
+**Nazre Imam**
+
+Flutter Developer
