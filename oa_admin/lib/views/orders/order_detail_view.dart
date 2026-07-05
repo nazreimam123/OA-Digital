@@ -103,7 +103,33 @@ class _OrderDetailViewState extends State<OrderDetailView> {
                                     return ListTile(
                                       leading: ClipRRect(
                                         borderRadius: BorderRadius.circular(4),
-                                        child: Image.network(item.imageUrl, width: 40, height: 40, fit: BoxFit.cover),
+                                        child: item.imageUrl.isEmpty
+                                            ? Container(
+                                                width: 40,
+                                                height: 40,
+                                                color: Colors.grey.shade200,
+                                                child: const Icon(
+                                                  Icons.image_not_supported,
+                                                  size: 20,
+                                                  color: Colors.grey,
+                                                ),
+                                              )
+                                            : Image.network(
+                                                item.imageUrl,
+                                                width: 40,
+                                                height: 40,
+                                                fit: BoxFit.cover,
+                                                errorBuilder: (context, error, stackTrace) => Container(
+                                                  width: 40,
+                                                  height: 40,
+                                                  color: Colors.grey.shade200,
+                                                  child: const Icon(
+                                                    Icons.image_not_supported,
+                                                    size: 20,
+                                                    color: Colors.grey,
+                                                  ),
+                                                ),
+                                              ),
                                       ),
                                       title: Text(item.productName, style: const TextStyle(fontWeight: FontWeight.bold)),
                                       subtitle: Text('${item.quantity} x ${Helpers.formatPrice(item.price)}'),

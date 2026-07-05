@@ -96,24 +96,31 @@ class OrderController extends GetxController {
         final List<OrderModel> parsedOrders = (data as List).map((json) {
           final itemsList = json['order_items'] as List? ?? [];
           final items = itemsList.map((item) {
-            final prodJson = item['products'] as Map<String, dynamic>;
+            final prodJson = item['products'] as Map<String, dynamic>?;
+            final productId = (item['product_id'] as String?) ?? (prodJson?['id'] as String? ?? '');
+            final productName = (prodJson?['name'] as String?) ?? 'Unknown Product';
+            final imageUrl = (prodJson?['image_url'] as String?) ?? '';
+            final price = (item['price'] as num?)?.toDouble() ?? 0.0;
+            final quantity = item['quantity'] as int? ?? 1;
+
             final product = ProductModel(
-              id: prodJson['id'] as String,
-              categoryId: prodJson['category_id'] as String? ?? '',
-              name: prodJson['name'] as String,
-              description: prodJson['description'] as String? ?? '',
-              price: (prodJson['price'] as num?)?.toDouble() ?? 0.0,
-              imageUrl: prodJson['image_url'] as String? ?? '',
-              stock: prodJson['stock'] as int? ?? 0,
-              rating: (prodJson['rating'] as num?)?.toDouble() ?? 5.0,
+              id: productId,
+              categoryId: prodJson?['category_id'] as String? ?? '',
+              name: productName,
+              description: prodJson?['description'] as String? ?? '',
+              price: price,
+              imageUrl: imageUrl,
+              stock: prodJson?['stock'] as int? ?? 0,
+              rating: (prodJson?['rating'] as num?)?.toDouble() ?? 5.0,
             );
             return CartItemModel(
               product: product,
-              quantity: item['quantity'] as int? ?? 1,
+              quantity: quantity,
             );
           }).toList();
 
           return OrderModel(
+            id: json['id'] as String,
             orderId: json['order_number'] as String,
             orderDate: DateTime.parse(json['order_date'] as String),
             items: items,
@@ -157,6 +164,10 @@ class OrderController extends GetxController {
     final user = _useSupabase ? Supabase.instance.client.auth.currentUser : null;
     String orderNum = 'ORD-' + (Random().nextInt(90000) + 10000).toString();
     
+    // Copy the items to avoid any modification issues
+    final List<CartItemModel> cartItemsList = List<CartItemModel>.from(items);
+    String? orderIdInDb;
+
     if (user != null) {
       try {
         // Place transaction in Supabase
@@ -171,10 +182,10 @@ class OrderController extends GetxController {
           'payment_status': 'Pending',
         }).select().single();
 
-        final orderIdInDb = orderResponse['id'] as String;
+        orderIdInDb = orderResponse['id'] as String;
 
         // Insert order items
-        final itemsToInsert = items.map((item) => {
+        final itemsToInsert = cartItemsList.map((item) => {
           'order_id': orderIdInDb,
           'product_id': item.product.id,
           'quantity': item.quantity,
@@ -183,19 +194,24 @@ class OrderController extends GetxController {
 
         await Supabase.instance.client.from('order_items').insert(itemsToInsert);
 
-        // Clear remote cart
+        // Clear remote cart ONLY after order_items insert succeeds
         final cartController = Get.find<CartController>();
         cartController.clearCart();
       } catch (e) {
         Get.snackbar('Checkout Error', e.toString(), snackPosition: SnackPosition.BOTTOM);
         return;
       }
+    } else {
+      // Clear local cart for guest
+      final cartController = Get.find<CartController>();
+      cartController.clearCart();
     }
 
     OrderModel newOrder = OrderModel(
+      id: orderIdInDb,
       orderId: orderNum,
       orderDate: DateTime.now(),
-      items: List.from(items),
+      items: cartItemsList,
       deliveryCharge: deliveryCharge,
       totalAmount: totalAmount,
       status: OrderStatus.Pending,
@@ -213,8 +229,59 @@ class OrderController extends GetxController {
     Get.offNamed(AppRoutes.ORDER_SUCCESS);
   }
 
-  void setSelectedOrder(OrderModel order) {
+  void setSelectedOrder(OrderModel order) async {
     selectedOrder.value = order;
+    
+    // Fetch order items if connected to Supabase and we have the DB uuid
+    if (_useSupabase && order.id != null) {
+      try {
+        final response = await Supabase.instance.client
+            .from('order_items')
+            .select('''
+              id,
+              order_id,
+              product_id,
+              quantity,
+              price,
+              products (
+                id,
+                name,
+                image_url
+              )
+            ''')
+            .eq('order_id', order.id!);
+
+        final List<CartItemModel> updatedItems = (response as List).map((json) {
+          final product = json['products'] as Map<String, dynamic>?;
+          final productId = json['product_id'] ?? product?['id'] ?? '';
+          final productName = product?['name'] ?? 'Unknown Product';
+          final imageUrl = product?['image_url'] ?? '';
+          final price = (json['price'] as num?)?.toDouble() ?? 0.0;
+          final quantity = json['quantity'] as int? ?? 1;
+
+          return CartItemModel(
+            product: ProductModel(
+              id: productId,
+              categoryId: product?['category_id'] as String? ?? '',
+              name: productName,
+              description: product?['description'] as String? ?? '',
+              price: price,
+              imageUrl: imageUrl,
+              stock: product?['stock'] as int? ?? 0,
+              rating: (product?['rating'] as num?)?.toDouble() ?? 5.0,
+            ),
+            quantity: quantity,
+          );
+        }).toList();
+
+        // Update the items in the selected order
+        order.items.clear();
+        order.items.addAll(updatedItems);
+        selectedOrder.refresh();
+      } catch (e) {
+        // Fallback or ignore if fails
+      }
+    }
   }
 
   OrderStatus _parseStatus(String val) {

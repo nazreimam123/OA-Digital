@@ -58,12 +58,12 @@ class _LoginViewState extends State<LoginView> {
                         ac.login(emailController.text, passwordController.text),
                   )),
               const SizedBox(height: 16),
-              CustomButton(
-                text: 'Continue as Guest',
-                color: Colors.grey[700],
-                onPressed: () => ac.loginAsGuest(),
-              ),
-              const SizedBox(height: 40),
+              // CustomButton(
+              //   text: 'Continue as Guest',
+              //   color: Colors.grey[700],
+              //   onPressed: () => ac.loginAsGuest(),
+              // ),
+              // const SizedBox(height: 40),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [

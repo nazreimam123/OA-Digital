@@ -9,6 +9,7 @@ enum OrderStatus {
 }
 
 class OrderModel {
+  final String? id;
   final String orderId;
   final DateTime orderDate;
   final List<CartItemModel> items;
@@ -19,6 +20,7 @@ class OrderModel {
   final String paymentMethod;
 
   OrderModel({
+    this.id,
     required this.orderId,
     required this.orderDate,
     required this.items,

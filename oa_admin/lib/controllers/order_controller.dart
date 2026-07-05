@@ -90,9 +90,9 @@ class OrderController extends GetxController {
           final items = itemsList.map((item) {
             final prodJson = item['products'] as Map<String, dynamic>?;
             return OrderItemModel(
-              productId: prodJson != null ? prodJson['id'] as String? ?? '' : '',
-              productName: prodJson != null ? prodJson['name'] as String : 'Unknown Product',
-              imageUrl: prodJson != null ? prodJson['image_url'] as String? ?? '' : '',
+              productId: (item['product_id'] as String?) ?? (prodJson?['id'] as String? ?? ''),
+              productName: (prodJson?['name'] as String?) ?? 'Unknown Product',
+              imageUrl: (prodJson?['image_url'] as String?) ?? '',
               price: (item['price'] as num?)?.toDouble() ?? 0.0,
               quantity: item['quantity'] as int? ?? 1,
             );
@@ -114,9 +114,23 @@ class OrderController extends GetxController {
           );
         }).toList();
 
+        final selectedId = selectedOrder.value?.id;
         orders.assignAll(parsedOrders);
         filteredOrders.assignAll(parsedOrders);
         filterAndSearch();
+
+        if (selectedId != null) {
+          OrderModel? updatedSelectedOrder;
+          for (final order in parsedOrders) {
+            if (order.id == selectedId) {
+              updatedSelectedOrder = order;
+              break;
+            }
+          }
+          if (updatedSelectedOrder != null) {
+            selectedOrder.value = updatedSelectedOrder;
+          }
+        }
       } catch (e) {
         _loadMockOrders();
       }

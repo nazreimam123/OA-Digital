@@ -148,7 +148,6 @@ class _CheckoutViewState extends State<CheckoutView> {
                   address: ac.user.value?.address ?? 'Customer Home Address',
                   paymentMethod: selectedMethod == 'card' ? 'Mock Card Payment' : (selectedMethod == 'upi' ? 'UPI Mock Payment' : 'Cash on Delivery'),
                 );
-                cc.clearCart();
               },
             ),
           ],

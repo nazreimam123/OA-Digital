@@ -92,6 +92,12 @@ class AuthController extends GetxController {
   }
 
   void login(String email, String password) async {
+    if (email.isEmpty || password.isEmpty) {
+      CustomSnackbar.warning(
+          title: 'Error', message: 'Please fill all required fields');
+      return;
+    }
+
     isLoading.value = true;
     try {
       if (_useSupabase) {
@@ -115,16 +121,33 @@ class AuthController extends GetxController {
       }
       Get.offAllNamed(AppRoutes.HOME_NAVIGATION);
     } catch (e) {
-      CustomSnackbar.error(
-        title: 'Auth Error',
-        message: e.toString(),
-      );
+      CustomSnackbar.error(title: 'Auth Error', message: 'Something went wrong'
+          // message: e.toString(),
+          );
     } finally {
       isLoading.value = false;
     }
   }
 
   void register(String name, String email, String password) async {
+    if (email.isEmpty || password.isEmpty || name.isEmpty) {
+      CustomSnackbar.warning(
+          title: 'Error', message: 'Please fill all required fields');
+      return;
+    }
+    final existingUser = await Supabase.instance.client
+        .from('profiles')
+        .select('id, email')
+        .eq('email', email)
+        .maybeSingle();
+
+    if (existingUser != null) {
+      CustomSnackbar.warning(
+        title: 'Email already exists',
+        message: 'This email is already registered. Please login instead.',
+      );
+      return;
+    }
     isLoading.value = true;
     try {
       if (_useSupabase) {
@@ -152,9 +175,9 @@ class AuthController extends GetxController {
       Get.offAllNamed(AppRoutes.HOME_NAVIGATION);
     } catch (e) {
       CustomSnackbar.error(
-        title: 'Auth Error',
-        message: e.toString(),
-      );
+          title: 'Auth Error',
+          // message: e.toString(),
+          message: 'Something went wrong');
     } finally {
       isLoading.value = false;
     }
