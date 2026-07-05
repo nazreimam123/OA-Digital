@@ -22,17 +22,25 @@ class DashboardOverviewView extends StatelessWidget {
     final productController = Get.find<ProductController>();
     final orderController = Get.find<OrderController>();
 
-    final sidebar = const AdminSidebar(activeRoute: AppRoutes.DASHBOARD);
-
+    const sidebar = AdminSidebar(activeRoute: AppRoutes.DASHBOARD);
 
     return Scaffold(
-      drawer: ResponsiveLayout.isDesktop(context) ? null : const Drawer(child: AdminSidebar(activeRoute: AppRoutes.DASHBOARD)),
+      // drawer: ResponsiveLayout.isDesktop(context)
+      //     ? null
+      //     : const Drawer(child: AdminSidebar(activeRoute: AppRoutes.DASHBOARD)),
       body: Row(
         children: [
           if (ResponsiveLayout.isDesktop(context)) sidebar,
           Expanded(
             child: Scaffold(
-              appBar: AdminTopBar(title: 'Overview Dashboard', showDrawerButton: !ResponsiveLayout.isDesktop(context)),
+              drawer: ResponsiveLayout.isDesktop(context)
+                  ? null
+                  : const Drawer(
+                      child: AdminSidebar(activeRoute: AppRoutes.DASHBOARD),
+                    ),
+              appBar: AdminTopBar(
+                  title: 'Overview Dashboard',
+                  showDrawerButton: !ResponsiveLayout.isDesktop(context)),
               body: SingleChildScrollView(
                 padding: const EdgeInsets.all(24.0),
                 child: Column(
@@ -40,7 +48,9 @@ class DashboardOverviewView extends StatelessWidget {
                   children: [
                     // Dynamic KPI Grid
                     Obx(() {
-                      final gridCount = ResponsiveLayout.isMobile(context) ? 1 : (ResponsiveLayout.isTablet(context) ? 2 : 3);
+                      final gridCount = ResponsiveLayout.isMobile(context)
+                          ? 1
+                          : (ResponsiveLayout.isTablet(context) ? 2 : 3);
                       return GridView.builder(
                         physics: const NeverScrollableScrollPhysics(),
                         shrinkWrap: true,
@@ -54,14 +64,27 @@ class DashboardOverviewView extends StatelessWidget {
                         itemBuilder: (context, index) {
                           final kpi = dashboardController.kpis[index];
                           IconData icon;
-                          switch(index) {
-                            case 0: icon = Icons.payments_outlined; break;
-                            case 1: icon = Icons.receipt_long; break;
-                            case 2: icon = Icons.hourglass_empty; break;
-                            case 3: icon = Icons.verified_outlined; break;
-                            case 4: icon = Icons.inventory_2_outlined; break;
-                            case 5: icon = Icons.warning_amber_outlined; break;
-                            default: icon = Icons.trending_up;
+                          switch (index) {
+                            case 0:
+                              icon = Icons.payments_outlined;
+                              break;
+                            case 1:
+                              icon = Icons.receipt_long;
+                              break;
+                            case 2:
+                              icon = Icons.hourglass_empty;
+                              break;
+                            case 3:
+                              icon = Icons.verified_outlined;
+                              break;
+                            case 4:
+                              icon = Icons.inventory_2_outlined;
+                              break;
+                            case 5:
+                              icon = Icons.warning_amber_outlined;
+                              break;
+                            default:
+                              icon = Icons.trending_up;
                           }
                           return KpiCard(
                             title: kpi.title,
@@ -87,37 +110,67 @@ class DashboardOverviewView extends StatelessWidget {
                             title: 'Recent Orders',
                             action: TextButton(
                               onPressed: () => Get.toNamed(AppRoutes.ORDERS),
-                              child: const Text('View All', style: TextStyle(fontWeight: FontWeight.bold)),
+                              child: const Text('View All',
+                                  style:
+                                      TextStyle(fontWeight: FontWeight.bold)),
                             ),
                             child: Obx(() {
-                              final orders = orderController.orders.take(5).toList();
+                              final orders =
+                                  orderController.orders.take(5).toList();
                               if (orders.isEmpty) {
-                                return const Center(child: Text('No orders recorded.'));
+                                return const Center(
+                                    child: Text('No orders recorded.'));
                               }
                               return SingleChildScrollView(
                                 scrollDirection: Axis.horizontal,
                                 child: DataTable(
                                   columnSpacing: 24,
                                   columns: const [
-                                    DataColumn(label: Text('Order ID', style: TextStyle(fontWeight: FontWeight.bold))),
-                                    DataColumn(label: Text('Customer', style: TextStyle(fontWeight: FontWeight.bold))),
-                                    DataColumn(label: Text('Amount', style: TextStyle(fontWeight: FontWeight.bold))),
-                                    DataColumn(label: Text('Status', style: TextStyle(fontWeight: FontWeight.bold))),
+                                    DataColumn(
+                                        label: Text('Order ID',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.bold))),
+                                    DataColumn(
+                                        label: Text('Customer',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.bold))),
+                                    DataColumn(
+                                        label: Text('Amount',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.bold))),
+                                    DataColumn(
+                                        label: Text('Status',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.bold))),
                                   ],
-                                  rows: orders.map((o) => DataRow(
-                                    cells: [
-                                      DataCell(Text(o.orderNumber, style: const TextStyle(fontFamily: 'Courier', fontWeight: FontWeight.bold))),
-                                      DataCell(Text(o.customerName)),
-                                      DataCell(Text(Helpers.formatPrice(o.totalAmount), style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary))),
-                                      DataCell(StatusBadge(status: o.orderStatus)),
-                                    ],
-                                  )).toList(),
+                                  rows: orders
+                                      .map((o) => DataRow(
+                                            cells: [
+                                              DataCell(Text(o.orderNumber,
+                                                  style: const TextStyle(
+                                                      fontFamily: 'Courier',
+                                                      fontWeight:
+                                                          FontWeight.bold))),
+                                              DataCell(Text(o.customerName)),
+                                              DataCell(Text(
+                                                  Helpers.formatPrice(
+                                                      o.totalAmount),
+                                                  style: const TextStyle(
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                      color:
+                                                          AppColors.primary))),
+                                              DataCell(StatusBadge(
+                                                  status: o.orderStatus)),
+                                            ],
+                                          ))
+                                      .toList(),
                                 ),
                               );
                             }),
                           ),
                         ),
-                        
+
                         // Right Column: Top Selling Products
                         if (ResponsiveLayout.isDesktop(context)) ...[
                           const SizedBox(width: 24),
@@ -126,35 +179,68 @@ class DashboardOverviewView extends StatelessWidget {
                             child: DashboardCard(
                               title: 'Top Selling Products',
                               child: Obx(() {
-                                final pList = productController.products.take(4).toList();
+                                final pList =
+                                    productController.products.take(4).toList();
                                 return ListView.separated(
                                   physics: const NeverScrollableScrollPhysics(),
                                   shrinkWrap: true,
                                   itemCount: pList.length,
-                                  separatorBuilder: (context, index) => const Divider(height: 20),
+                                  separatorBuilder: (context, index) =>
+                                      const Divider(height: 20),
                                   itemBuilder: (context, index) {
                                     final p = pList[index];
                                     return Row(
                                       children: [
                                         ClipRRect(
-                                          borderRadius: BorderRadius.circular(6),
-                                          child: Image.network(p.imageUrl, width: 44, height: 44, fit: BoxFit.cover),
+                                          borderRadius:
+                                              BorderRadius.circular(6),
+                                          child: Image.network(p.imageUrl,
+                                              width: 44,
+                                              height: 44,
+                                              fit: BoxFit.cover),
                                         ),
                                         const SizedBox(width: 12),
                                         Expanded(
                                           child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
                                             children: [
-                                              Text(p.name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13), maxLines: 1, overflow: TextOverflow.ellipsis),
-                                              Text(p.categoryId.replaceAll('cat_', '').capitalizeFirst!, style: const TextStyle(color: AppColors.textLight, fontSize: 10)),
+                                              Text(p.name,
+                                                  style: const TextStyle(
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                      fontSize: 13),
+                                                  maxLines: 1,
+                                                  overflow:
+                                                      TextOverflow.ellipsis),
+                                              Text(
+                                                  p.categoryId
+                                                      .replaceAll('cat_', '')
+                                                      .capitalizeFirst!,
+                                                  style: const TextStyle(
+                                                      color:
+                                                          AppColors.textLight,
+                                                      fontSize: 10)),
                                             ],
                                           ),
                                         ),
                                         Column(
-                                          crossAxisAlignment: CrossAxisAlignment.end,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.end,
                                           children: [
-                                            Text(Helpers.formatPrice(p.price), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: AppColors.primary)),
-                                            Text('${p.stock} units left', style: TextStyle(color: p.stock <= 5 ? AppColors.danger : AppColors.success, fontSize: 10, fontWeight: FontWeight.bold)),
+                                            Text(Helpers.formatPrice(p.price),
+                                                style: const TextStyle(
+                                                    fontWeight: FontWeight.bold,
+                                                    fontSize: 13,
+                                                    color: AppColors.primary)),
+                                            Text('${p.stock} units left',
+                                                style: TextStyle(
+                                                    color: p.stock <= 5
+                                                        ? AppColors.danger
+                                                        : AppColors.success,
+                                                    fontSize: 10,
+                                                    fontWeight:
+                                                        FontWeight.bold)),
                                           ],
                                         )
                                       ],

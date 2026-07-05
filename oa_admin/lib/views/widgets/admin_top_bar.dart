@@ -18,11 +18,22 @@ class AdminTopBar extends StatelessWidget implements PreferredSizeWidget {
     final authController = Get.find<AuthController>();
 
     return AppBar(
-      title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: AppColors.textPrimary)),
+      title: Text(title,
+          style: const TextStyle(
+              fontWeight: FontWeight.bold,
+              fontSize: 18,
+              color: AppColors.textPrimary)),
+     
       leading: showDrawerButton
-          ? IconButton(
-              icon: const Icon(Icons.menu),
-              onPressed: () => Scaffold.of(context).openDrawer(),
+          ? Builder(
+              builder: (context) {
+                return IconButton(
+                  icon: const Icon(Icons.menu),
+                  onPressed: () {
+                    Scaffold.of(context).openDrawer();
+                  },
+                );
+              },
             )
           : null,
       actions: [
@@ -35,8 +46,11 @@ class AdminTopBar extends StatelessWidget implements PreferredSizeWidget {
             child: TextField(
               decoration: InputDecoration(
                 hintText: 'Search dashboard...',
-                prefixIcon: const Icon(Icons.search, size: 18, color: AppColors.textLight),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: BorderSide.none),
+                prefixIcon: const Icon(Icons.search,
+                    size: 18, color: AppColors.textLight),
+                border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8),
+                    borderSide: BorderSide.none),
                 filled: true,
                 fillColor: AppColors.background,
                 contentPadding: EdgeInsets.zero,
@@ -48,7 +62,8 @@ class AdminTopBar extends StatelessWidget implements PreferredSizeWidget {
         IconButton(
           icon: const Icon(Icons.notifications_none_outlined),
           onPressed: () {
-            Get.snackbar('Notifications', 'No new system messages.', snackPosition: SnackPosition.TOP);
+            Get.snackbar('Notifications', 'No new system messages.',
+                snackPosition: SnackPosition.TOP);
           },
         ),
         const SizedBox(width: 8),
@@ -65,17 +80,22 @@ class AdminTopBar extends StatelessWidget implements PreferredSizeWidget {
                   children: [
                     Text(
                       user?.name ?? 'Admin',
-                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+                      style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.textPrimary),
                     ),
                     Text(
                       user?.role ?? 'Manager',
-                      style: const TextStyle(fontSize: 10, color: AppColors.textLight),
+                      style: const TextStyle(
+                          fontSize: 10, color: AppColors.textLight),
                     ),
                   ],
                 ),
               const SizedBox(width: 10),
               CircleAvatar(
-                backgroundImage: NetworkImage(user?.avatarUrl ?? 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100'),
+                backgroundImage: NetworkImage(user?.avatarUrl ??
+                    'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100'),
                 radius: 18,
               ),
               const SizedBox(width: 16),
