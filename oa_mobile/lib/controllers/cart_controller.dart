@@ -2,11 +2,15 @@ import 'package:get/get.dart';
 import 'package:shopping_mobile_app/common/widget/snack_bar.dart';
 import 'package:shopping_mobile_app/data/models/cart_item_model.dart';
 import 'package:shopping_mobile_app/data/models/product_model.dart';
+import 'package:shopping_mobile_app/data/models/user_model.dart';
 import '../core/constants/app_constants.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'auth_controller.dart';
 
 class CartController extends GetxController {
   final cartItems = <CartItemModel>[].obs;
+
+  RealtimeChannel? _cartChannel;
 
   bool get _useSupabase {
     try {
@@ -27,6 +31,59 @@ class CartController extends GetxController {
   void onInit() {
     super.onInit();
     loadCart();
+
+    // Listen to user auth state changes to subscribe/unsubscribe to user cart
+    final authController = Get.find<AuthController>();
+    ever(authController.user, (UserModel? user) {
+      _setupCartSubscription(user?.uid);
+    });
+    if (authController.user.value != null) {
+      _setupCartSubscription(authController.user.value!.uid);
+    }
+  }
+
+  void _setupCartSubscription(String? userId) {
+    if (_cartChannel != null) {
+      try {
+        Supabase.instance.client.removeChannel(_cartChannel!);
+      } catch (_) {}
+      _cartChannel = null;
+    }
+
+    if (userId == null || userId == 'guest_user' || userId.startsWith('guest')) {
+      return;
+    }
+
+    if (!_useSupabase) return;
+
+    try {
+      _cartChannel = Supabase.instance.client
+          .channel('public:cart_items:user_$userId')
+          .onPostgresChanges(
+            event: PostgresChangeEvent.all,
+            schema: 'public',
+            table: 'cart_items',
+            filter: PostgresChangeFilter(
+              type: PostgresChangeFilterType.eq,
+              column: 'user_id',
+              value: userId,
+            ),
+            callback: (payload) {
+              loadCart();
+            },
+          );
+      _cartChannel!.subscribe();
+    } catch (_) {}
+  }
+
+  @override
+  void onClose() {
+    if (_cartChannel != null) {
+      try {
+        Supabase.instance.client.removeChannel(_cartChannel!);
+      } catch (_) {}
+    }
+    super.onClose();
   }
 
   void loadCart() async {

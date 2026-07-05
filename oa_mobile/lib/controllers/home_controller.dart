@@ -10,6 +10,9 @@ class HomeController extends GetxController {
   final recommendedProducts = <ProductModel>[].obs;
   final activeBannerIndex = 0.obs;
 
+  RealtimeChannel? _categoriesChannel;
+  RealtimeChannel? _productsChannel;
+
   bool get _useSupabase {
     try {
       Supabase.instance.client;
@@ -23,6 +26,51 @@ class HomeController extends GetxController {
   void onInit() {
     super.onInit();
     loadHomeData();
+    _setupRealtime();
+  }
+
+  void _setupRealtime() {
+    if (!_useSupabase) return;
+    try {
+      _categoriesChannel = Supabase.instance.client
+          .channel('public:categories:home')
+          .onPostgresChanges(
+            event: PostgresChangeEvent.all,
+            schema: 'public',
+            table: 'categories',
+            callback: (payload) {
+              loadHomeData();
+            },
+          );
+      _categoriesChannel!.subscribe();
+
+      _productsChannel = Supabase.instance.client
+          .channel('public:products:home')
+          .onPostgresChanges(
+            event: PostgresChangeEvent.all,
+            schema: 'public',
+            table: 'products',
+            callback: (payload) {
+              loadHomeData();
+            },
+          );
+      _productsChannel!.subscribe();
+    } catch (_) {}
+  }
+
+  @override
+  void onClose() {
+    if (_categoriesChannel != null) {
+      try {
+        Supabase.instance.client.removeChannel(_categoriesChannel!);
+      } catch (_) {}
+    }
+    if (_productsChannel != null) {
+      try {
+        Supabase.instance.client.removeChannel(_productsChannel!);
+      } catch (_) {}
+    }
+    super.onClose();
   }
 
   void loadHomeData() async {

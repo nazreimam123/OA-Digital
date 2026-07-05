@@ -42,6 +42,33 @@ class AuthController extends GetxController {
     );
   }
 
+  RealtimeChannel? _profileChannel;
+
+  void _setupProfileSubscription(String userId, String defaultEmail) {
+    if (_profileChannel != null) return;
+    if (!_useSupabase) return;
+
+    try {
+      _profileChannel = Supabase.instance.client
+          .channel('public:profiles:user_$userId')
+          .onPostgresChanges(
+            event: PostgresChangeEvent.all,
+            schema: 'public',
+            table: 'profiles',
+            filter: PostgresChangeFilter(
+              type: PostgresChangeFilterType.eq,
+              column: 'id',
+              value: userId,
+            ),
+            callback: (payload) {
+              // Re-fetch profile data when updated in backend
+              _loadUserProfile(userId, defaultEmail);
+            },
+          );
+      _profileChannel!.subscribe();
+    } catch (_) {}
+  }
+
   Future<void> _loadUserProfile(String userId, String defaultEmail) async {
     try {
       final data = await Supabase.instance.client
@@ -57,6 +84,7 @@ class AuthController extends GetxController {
         address: data['address'] ?? '',
       );
       isLoggedIn.value = true;
+      _setupProfileSubscription(userId, defaultEmail);
     } catch (e) {
       _loadMockUser();
     }
@@ -140,6 +168,12 @@ class AuthController extends GetxController {
   }
 
   void logout() async {
+    if (_profileChannel != null) {
+      try {
+        await Supabase.instance.client.removeChannel(_profileChannel!);
+      } catch (_) {}
+      _profileChannel = null;
+    }
     if (_useSupabase) {
       try {
         await Supabase.instance.client.auth.signOut();
@@ -148,5 +182,15 @@ class AuthController extends GetxController {
     isLoggedIn.value = false;
     user.value = null;
     Get.offAllNamed(AppRoutes.LOGIN);
+  }
+
+  @override
+  void onClose() {
+    if (_profileChannel != null) {
+      try {
+        Supabase.instance.client.removeChannel(_profileChannel!);
+      } catch (_) {}
+    }
+    super.onClose();
   }
 }

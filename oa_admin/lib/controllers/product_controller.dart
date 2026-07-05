@@ -12,6 +12,9 @@ class ProductController extends GetxController {
   
   final selectedProduct = Rxn<ProductModel>();
 
+  RealtimeChannel? _productsChannel;
+  RealtimeChannel? _categoriesChannel;
+
   bool get _useSupabase {
     try {
       Supabase.instance.client;
@@ -25,6 +28,51 @@ class ProductController extends GetxController {
   void onInit() {
     super.onInit();
     loadProducts();
+    _setupRealtime();
+  }
+
+  void _setupRealtime() {
+    if (!_useSupabase) return;
+    try {
+      _productsChannel = Supabase.instance.client
+          .channel('public:products:admin')
+          .onPostgresChanges(
+            event: PostgresChangeEvent.all,
+            schema: 'public',
+            table: 'products',
+            callback: (payload) {
+              loadProducts();
+            },
+          );
+      _productsChannel!.subscribe();
+
+      _categoriesChannel = Supabase.instance.client
+          .channel('public:categories:admin')
+          .onPostgresChanges(
+            event: PostgresChangeEvent.all,
+            schema: 'public',
+            table: 'categories',
+            callback: (payload) {
+              loadProducts();
+            },
+          );
+      _categoriesChannel!.subscribe();
+    } catch (_) {}
+  }
+
+  @override
+  void onClose() {
+    if (_productsChannel != null) {
+      try {
+        Supabase.instance.client.removeChannel(_productsChannel!);
+      } catch (_) {}
+    }
+    if (_categoriesChannel != null) {
+      try {
+        Supabase.instance.client.removeChannel(_categoriesChannel!);
+      } catch (_) {}
+    }
+    super.onClose();
   }
 
   void loadProducts() async {

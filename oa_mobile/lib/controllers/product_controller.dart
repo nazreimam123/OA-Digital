@@ -1,7 +1,9 @@
 import 'package:get/get.dart';
 import 'package:shopping_mobile_app/data/models/product_model.dart';
+import 'package:shopping_mobile_app/data/models/user_model.dart';
 import '../data/dummy_data/dummy_data.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'auth_controller.dart';
 
 class ProductController extends GetxController {
   final products = <ProductModel>[].obs;
@@ -13,6 +15,9 @@ class ProductController extends GetxController {
   final selectedProduct = Rxn<ProductModel>();
   final selectedProductQuantity = 1.obs;
   final favoriteProductIds = <String>{}.obs;
+
+  RealtimeChannel? _productsChannel;
+  RealtimeChannel? _wishlistChannel;
 
   bool get _useSupabase {
     try {
@@ -27,6 +32,82 @@ class ProductController extends GetxController {
   void onInit() {
     super.onInit();
     loadProducts();
+    _setupProductsSubscription();
+
+    // Listen to user auth state changes to subscribe/unsubscribe to user wishlist
+    final authController = Get.find<AuthController>();
+    ever(authController.user, (UserModel? user) {
+      _setupWishlistSubscription(user?.uid);
+    });
+    if (authController.user.value != null) {
+      _setupWishlistSubscription(authController.user.value!.uid);
+    }
+  }
+
+  void _setupProductsSubscription() {
+    if (!_useSupabase) return;
+    try {
+      _productsChannel = Supabase.instance.client
+          .channel('public:products:catalog')
+          .onPostgresChanges(
+            event: PostgresChangeEvent.all,
+            schema: 'public',
+            table: 'products',
+            callback: (payload) {
+              loadProducts();
+            },
+          );
+      _productsChannel!.subscribe();
+    } catch (_) {}
+  }
+
+  void _setupWishlistSubscription(String? userId) {
+    if (_wishlistChannel != null) {
+      try {
+        Supabase.instance.client.removeChannel(_wishlistChannel!);
+      } catch (_) {}
+      _wishlistChannel = null;
+    }
+
+    if (userId == null || userId == 'guest_user' || userId.startsWith('guest')) {
+      return;
+    }
+
+    if (!_useSupabase) return;
+
+    try {
+      _wishlistChannel = Supabase.instance.client
+          .channel('public:wishlist:user_$userId')
+          .onPostgresChanges(
+            event: PostgresChangeEvent.all,
+            schema: 'public',
+            table: 'wishlist',
+            filter: PostgresChangeFilter(
+              type: PostgresChangeFilterType.eq,
+              column: 'user_id',
+              value: userId,
+            ),
+            callback: (payload) {
+              loadProducts();
+            },
+          );
+      _wishlistChannel!.subscribe();
+    } catch (_) {}
+  }
+
+  @override
+  void onClose() {
+    if (_productsChannel != null) {
+      try {
+        Supabase.instance.client.removeChannel(_productsChannel!);
+      } catch (_) {}
+    }
+    if (_wishlistChannel != null) {
+      try {
+        Supabase.instance.client.removeChannel(_wishlistChannel!);
+      } catch (_) {}
+    }
+    super.onClose();
   }
 
   void loadProducts() async {

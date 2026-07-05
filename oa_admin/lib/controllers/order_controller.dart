@@ -13,6 +13,9 @@ class OrderController extends GetxController {
 
   final selectedOrder = Rxn<OrderModel>();
 
+  RealtimeChannel? _ordersChannel;
+  RealtimeChannel? _orderItemsChannel;
+
   bool get _useSupabase {
     try {
       Supabase.instance.client;
@@ -26,6 +29,51 @@ class OrderController extends GetxController {
   void onInit() {
     super.onInit();
     loadOrders();
+    _setupRealtime();
+  }
+
+  void _setupRealtime() {
+    if (!_useSupabase) return;
+    try {
+      _ordersChannel = Supabase.instance.client
+          .channel('public:orders:admin')
+          .onPostgresChanges(
+            event: PostgresChangeEvent.all,
+            schema: 'public',
+            table: 'orders',
+            callback: (payload) {
+              loadOrders();
+            },
+          );
+      _ordersChannel!.subscribe();
+
+      _orderItemsChannel = Supabase.instance.client
+          .channel('public:order_items:admin')
+          .onPostgresChanges(
+            event: PostgresChangeEvent.all,
+            schema: 'public',
+            table: 'order_items',
+            callback: (payload) {
+              loadOrders();
+            },
+          );
+      _orderItemsChannel!.subscribe();
+    } catch (_) {}
+  }
+
+  @override
+  void onClose() {
+    if (_ordersChannel != null) {
+      try {
+        Supabase.instance.client.removeChannel(_ordersChannel!);
+      } catch (_) {}
+    }
+    if (_orderItemsChannel != null) {
+      try {
+        Supabase.instance.client.removeChannel(_orderItemsChannel!);
+      } catch (_) {}
+    }
+    super.onClose();
   }
 
   void loadOrders() async {

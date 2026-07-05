@@ -2,14 +2,18 @@ import 'package:get/get.dart';
 import 'package:shopping_mobile_app/data/models/cart_item_model.dart';
 import 'package:shopping_mobile_app/data/models/order_model.dart';
 import 'package:shopping_mobile_app/data/models/product_model.dart';
+import 'package:shopping_mobile_app/data/models/user_model.dart';
 import 'dart:math';
 import '../core/routes/app_routes.dart';
 import 'cart_controller.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'auth_controller.dart';
 
 class OrderController extends GetxController {
   final orders = <OrderModel>[].obs;
   final selectedOrder = Rxn<OrderModel>();
+
+  RealtimeChannel? _ordersChannel;
 
   bool get _useSupabase {
     try {
@@ -24,6 +28,59 @@ class OrderController extends GetxController {
   void onInit() {
     super.onInit();
     loadOrders();
+
+    // Listen to user auth state changes to subscribe/unsubscribe to user orders
+    final authController = Get.find<AuthController>();
+    ever(authController.user, (UserModel? user) {
+      _setupOrdersSubscription(user?.uid);
+    });
+    if (authController.user.value != null) {
+      _setupOrdersSubscription(authController.user.value!.uid);
+    }
+  }
+
+  void _setupOrdersSubscription(String? userId) {
+    if (_ordersChannel != null) {
+      try {
+        Supabase.instance.client.removeChannel(_ordersChannel!);
+      } catch (_) {}
+      _ordersChannel = null;
+    }
+
+    if (userId == null || userId == 'guest_user' || userId.startsWith('guest')) {
+      return;
+    }
+
+    if (!_useSupabase) return;
+
+    try {
+      _ordersChannel = Supabase.instance.client
+          .channel('public:orders:user_$userId')
+          .onPostgresChanges(
+            event: PostgresChangeEvent.all,
+            schema: 'public',
+            table: 'orders',
+            filter: PostgresChangeFilter(
+              type: PostgresChangeFilterType.eq,
+              column: 'user_id',
+              value: userId,
+            ),
+            callback: (payload) {
+              loadOrders();
+            },
+          );
+      _ordersChannel!.subscribe();
+    } catch (_) {}
+  }
+
+  @override
+  void onClose() {
+    if (_ordersChannel != null) {
+      try {
+        Supabase.instance.client.removeChannel(_ordersChannel!);
+      } catch (_) {}
+    }
+    super.onClose();
   }
 
   void loadOrders() async {

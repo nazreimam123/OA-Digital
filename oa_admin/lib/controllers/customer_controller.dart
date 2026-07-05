@@ -6,6 +6,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 class CustomerController extends GetxController {
   final customers = <CustomerModel>[].obs;
 
+  RealtimeChannel? _profilesChannel;
+  RealtimeChannel? _ordersChannel;
+
   bool get _useSupabase {
     try {
       Supabase.instance.client;
@@ -19,6 +22,51 @@ class CustomerController extends GetxController {
   void onInit() {
     super.onInit();
     loadCustomers();
+    _setupRealtime();
+  }
+
+  void _setupRealtime() {
+    if (!_useSupabase) return;
+    try {
+      _profilesChannel = Supabase.instance.client
+          .channel('public:profiles:admin')
+          .onPostgresChanges(
+            event: PostgresChangeEvent.all,
+            schema: 'public',
+            table: 'profiles',
+            callback: (payload) {
+              loadCustomers();
+            },
+          );
+      _profilesChannel!.subscribe();
+
+      _ordersChannel = Supabase.instance.client
+          .channel('public:orders:customer_stats')
+          .onPostgresChanges(
+            event: PostgresChangeEvent.all,
+            schema: 'public',
+            table: 'orders',
+            callback: (payload) {
+              loadCustomers();
+            },
+          );
+      _ordersChannel!.subscribe();
+    } catch (_) {}
+  }
+
+  @override
+  void onClose() {
+    if (_profilesChannel != null) {
+      try {
+        Supabase.instance.client.removeChannel(_profilesChannel!);
+      } catch (_) {}
+    }
+    if (_ordersChannel != null) {
+      try {
+        Supabase.instance.client.removeChannel(_ordersChannel!);
+      } catch (_) {}
+    }
+    super.onClose();
   }
 
   void loadCustomers() async {
