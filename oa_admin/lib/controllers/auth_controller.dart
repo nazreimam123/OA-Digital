@@ -36,7 +36,7 @@ class AuthController extends GetxController {
     adminUser.value = AdminUserModel(
       uid: 'adm_1',
       name: 'Sarah Connor',
-      email: 'admin@shopelegant.com',
+      email: 'admin@oadigital.com',
       role: 'Super Administrator',
       avatarUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100',
     );

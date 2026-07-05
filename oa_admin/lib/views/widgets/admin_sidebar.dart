@@ -42,7 +42,7 @@ class AdminSidebar extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'ShopElegant',
+                      'OA Digital',
                       style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: AppColors.textPrimary),
                     ),
                     Text(

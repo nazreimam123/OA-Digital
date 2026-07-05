@@ -13,10 +13,10 @@ import '../../views/orders/order_success_view.dart';
 import '../../views/orders/order_tracking_view.dart';
 import '../../views/profile/profile_view.dart';
 import '../../views/profile/edit_profile_view.dart';
+import '../../views/search/search_view.dart';
 
 // Splash View implemented inline or separately
 import 'package:flutter/material.dart';
-
 
 class SplashView extends StatefulWidget {
   const SplashView({super.key});
@@ -41,11 +41,15 @@ class _SplashViewState extends State<SplashView> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.shopping_bag_outlined, size: 80, color: Color(0xFF6366F1)),
+            Icon(Icons.shopping_bag_outlined,
+                size: 80, color: Color(0xFF6366F1)),
             SizedBox(height: 16),
             Text(
-              'ShopElegant',
-              style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: Color(0xFF6366F1)),
+              'OA Digital',
+              style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF6366F1)),
             ),
             SizedBox(height: 24),
             CircularProgressIndicator(color: Color(0xFF6366F1)),
@@ -88,9 +92,12 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
         unselectedItemColor: Colors.grey,
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.grid_view), label: 'Categories'),
-          BottomNavigationBarItem(icon: Icon(Icons.shopping_cart), label: 'Cart'),
-          BottomNavigationBarItem(icon: Icon(Icons.receipt_long), label: 'Orders'),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.grid_view), label: 'Categories'),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.shopping_cart), label: 'Cart'),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.receipt_long), label: 'Orders'),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
       ),
@@ -157,6 +164,10 @@ class AppPages {
     GetPage(
       name: AppRoutes.EDIT_PROFILE,
       page: () => const EditProfileView(),
+    ),
+    GetPage(
+      name: AppRoutes.SEARCH,
+      page: () => const SearchView(),
     ),
   ];
 }

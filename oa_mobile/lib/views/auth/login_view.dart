@@ -33,7 +33,7 @@ class _LoginViewState extends State<LoginView> {
               const SizedBox(height: 16),
               const Text('Welcome Back!',
                   style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
-              const Text('Login to continue your elegant shopping experience',
+              const Text('Login to continue your OA Digital experience',
                   style: TextStyle(color: Colors.grey)),
               const SizedBox(height: 40),
               CustomTextField(

@@ -1,6 +1,6 @@
 {
-    "name": "shopping_admin_dashboard",
-    "short_name": "shopping_admin_dashboard",
+    "name": "OA Digital Admin",
+    "short_name": "OA Digital Admin",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

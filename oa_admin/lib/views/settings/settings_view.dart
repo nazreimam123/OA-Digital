@@ -42,7 +42,7 @@ class SettingsView extends StatelessWidget {
                       
                       CustomTextField(
                         label: 'Secure Notification Email',
-                        hint: 'admin@shopelegant.com',
+                        hint: 'admin@oadigital.com',
                         controller: settingsController.adminEmailController,
                         prefixIcon: Icons.email_outlined,
                       ),

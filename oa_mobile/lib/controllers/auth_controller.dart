@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:shopping_mobile_app/common/widget/snack_bar.dart';
 import 'package:shopping_mobile_app/data/models/user_model.dart';
 import '../core/routes/app_routes.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -114,8 +115,10 @@ class AuthController extends GetxController {
       }
       Get.offAllNamed(AppRoutes.HOME_NAVIGATION);
     } catch (e) {
-      Get.snackbar('Auth Error', e.toString(),
-          snackPosition: SnackPosition.BOTTOM);
+      CustomSnackbar.error(
+        title: 'Auth Error',
+        message: e.toString(),
+      );
     } finally {
       isLoading.value = false;
     }
@@ -148,8 +151,10 @@ class AuthController extends GetxController {
       }
       Get.offAllNamed(AppRoutes.HOME_NAVIGATION);
     } catch (e) {
-      Get.snackbar('Auth Error', e.toString(),
-          snackPosition: SnackPosition.BOTTOM);
+      CustomSnackbar.error(
+        title: 'Auth Error',
+        message: e.toString(),
+      );
     } finally {
       isLoading.value = false;
     }

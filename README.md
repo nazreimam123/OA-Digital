@@ -1,6 +1,6 @@
-# ShopElegant E-Commerce Platform
+# OA Digital E-Commerce Platform
 
-ShopElegant is a full-stack e-commerce solution consisting of a Flutter Mobile Client application for customers and a Flutter Web Admin Dashboard for store operators, both backed by a shared, real-time Supabase cloud database.
+OA Digital is a full-stack e-commerce solution consisting of a Flutter Mobile Client application for customers and a Flutter Web Admin Dashboard for store operators, both backed by a shared, real-time Supabase cloud database.
 
 ---
 

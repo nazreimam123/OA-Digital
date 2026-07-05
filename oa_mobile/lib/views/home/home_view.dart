@@ -17,7 +17,7 @@ class HomeView extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('ShopElegant'),
+        title: const Text('OA Digital'),
         actions: [
           IconButton(
             icon: const Icon(Icons.search),
